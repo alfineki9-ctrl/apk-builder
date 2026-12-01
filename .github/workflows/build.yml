@@ -144,7 +144,7 @@ jobs:
           # 5. Patch Flutter SDK IconData (Fix breaking change in Flutter 3.27+ for font_awesome_flutter & older packages)
           FLUTTER_ROOT=$(dirname $(dirname $(which flutter)))
           echo "Patching Flutter SDK in $FLUTTER_ROOT..."
-          find "$FLUTTER_ROOT" -name "icon_data.dart" -exec sed -i -E 's/(final|base|interface)[[:space:]]+class[[:space:]]+IconData/class IconData/g' {} + 2>/dev/null || true
+          find "$FLUTTER_ROOT" -name "icon_data.dart" -exec sed -i -E '/@RecordUse/d; s/(final|base|interface)[[:space:]]+class[[:space:]]+IconData/class IconData/g' {} + 2>/dev/null || true
 
           # 6. Ambil dependencies
           flutter pub get
